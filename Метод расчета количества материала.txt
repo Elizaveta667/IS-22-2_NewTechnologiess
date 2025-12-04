@@ -1,0 +1,18 @@
+//метод расчета количества материала для производства продукции
+private int CalculateMaterials(double productKoef, double materialBrak, int needKol, int haveKol, double param1, double param2)
+{
+    //количество материала на одну штуку
+    double materialOne = param1 * param2 * productKoef;
+
+    //материал с учетом брака
+    double materialWithBrak = (materialOne * materialBrak) + materialOne;
+
+    //сколько нужно продукции
+    int needProduce = needKol - haveKol;
+
+    //количество материала на производство
+    double totalMaterial = materialWithBrak * needProduce;
+
+    //округление
+    return (int)Math.Ceiling(totalMaterial);
+}
